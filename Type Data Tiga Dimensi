@@ -1,0 +1,40 @@
+# Contoh Array Tiga Dimensi (3D Array) dalam Python
+
+# Array 3D: terdiri dari beberapa "blok", tiap blok berisi baris & kolom
+array3D = [
+    [   # Blok 0
+        [1, 2, 3],       # Baris 0
+        [4, 5, 6]        # Baris 1
+    ],
+    [   # Blok 1
+        [7, 8, 9],       # Baris 0
+        [10, 11, 12]     # Baris 1
+    ]
+]
+
+# Menampilkan seluruh isi array 3D
+print("Isi Array 3D:")
+for blok in array3D:
+    print(blok)
+
+# Akses elemen: [blok][baris][kolom]
+print("\nAkses elemen array3D[1][0][2]:", array3D[1][0][2])  # hasil: 9
+
+# Mengubah nilai pada [0][1][2]
+array3D[0][1][2] = 60
+print("\nSetelah mengubah elemen [0][1][2] menjadi 60:")
+for blok in array3D:
+    print(blok)
+
+# Menambah baris baru pada blok pertama
+array3D[0].append([13, 14, 15])
+print("\nSetelah menambah baris pada blok 0:")
+for blok in array3D:
+    print(blok)
+
+# Looping bersarang untuk menampilkan semua data
+print("\nMenampilkan semua elemen dengan indeks:")
+for i in range(len(array3D)):                # per blok
+    for j in range(len(array3D[i])):         # per baris
+        for k in range(len(array3D[i][j])):  # per kolom
+            print(f"array3D[{i}][{j}][{k}] =", array3D[i][j][k])

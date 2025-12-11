@@ -1,0 +1,25 @@
+# Program Array Dua Dimensi (2D)
+
+# Membuat array 2D dengan ukuran 3x3
+matriks = [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0]
+]
+
+print("=== Input Nilai Matriks 3x3 ===")
+
+# Mengisi nilai matriks dari user
+for i in range(3):
+    for j in range(3):
+        matriks[i][j] = int(input(f"Masukkan nilai [{i}][{j}]: "))
+
+print("\n=== Isi Matriks ===")
+for baris in matriks:
+    for kolom in baris:
+        print(kolom, end=" ")
+    print()
+
+# Mengakses elemen tertentu
+print("\nContoh akses elemen:")
+print("Elemen baris 1 kolom 2 adalah:", matriks[1][2])

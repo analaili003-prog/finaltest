@@ -1,0 +1,25 @@
+# Contoh program Python untuk Array/List satu dimensi
+
+# Membuat array satu dimensi menggunakan list
+my_array = [1, 2, 3, 4, 5]
+print("Array satu dimensi:", my_array)
+
+# Mengakses elemen
+print("Elemen indeks 0:", my_array[0])
+print("Elemen indeks 2:", my_array[2])
+
+# Mengubah elemen
+my_array[1] = 10
+print("Setelah diubah:", my_array)
+
+# Panjang array
+print("Panjang array:", len(my_array))
+
+# Menambahkan elemen
+my_array.append(6)
+print("Setelah append:", my_array)
+
+# Loop melalui array
+print("Semua elemen:")
+for i in range(len(my_array)):
+    print(f"Indeks {i}: {my_array[i]}")

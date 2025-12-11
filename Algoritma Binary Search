@@ -1,0 +1,23 @@
+def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid  # Ketemu, kembalikan indeks
+        elif arr[mid] < target:
+            left = mid + 1  # Cari di kanan
+        else:
+            right = mid - 1  # Cari di kiri
+    return -1  # Tidak ketemu
+
+# Contoh penggunaan
+data = [2, 4, 7, 10, 15, 20, 25]
+target = 15
+hasil = binary_search(data, target)
+
+if hasil != -1:
+    print(f"Data {target} ditemukan pada indeks {hasil}.")
+else:
+    print(f"Data {target} tidak ditemukan.")

@@ -1,0 +1,38 @@
+def selection_sort(arr):
+    n = len(arr)
+    proses = []
+    
+    for i in range(n):
+        # Cari elemen minimum di bagian yang belum terurut
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        
+        # Swap jika ditemukan elemen lebih kecil
+        if min_idx != i:
+            arr[i], arr[min_idx] = arr[min_idx], arr[i]
+            proses.append(f"Langkah {i+1}: Swap {arr[i]} ↔ {arr[min_idx]} di posisi {i} dan {min_idx}")
+        else:
+            proses.append(f"Langkah {i+1}: {arr[i]} sudah di posisi terkecil")
+    
+    return arr, proses
+
+# Program utama
+print("=== SELECTION SORT PYTHON ===")
+print("Masukkan angka (pisahkan spasi, contoh: 64 34 25 12 22):")
+data = list(map(int, input().split()))
+
+print(f"Data awal: {data}")
+print("Proses pengurutan:")
+
+# Jalankan sort pada copy data
+data_asli = data.copy()
+hasil, langkah = selection_sort(data_asli)
+
+for step in langkah:
+    print(step)
+    print(f"Array saat ini: {data_asli}")
+
+print(f"Hasil akhir (terurut): {hasil}")
+print("Selesai!")

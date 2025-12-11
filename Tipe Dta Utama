@@ -1,0 +1,24 @@
+# File: tipe_data.py
+
+# 1. Integer (bilangan bulat)
+umur = 20
+nilai = -5
+print("Contoh Integer:")
+print("Umur:", umur)
+print("Nilai:", nilai)
+print()  # Baris kosong untuk pemisah
+
+# 2. Float (bilangan desimal)
+tinggi = 165.5
+pi = 3.14
+print("Contoh Float:")
+print("Tinggi:", tinggi)
+print("Pi:", pi)
+print()
+
+# 3. String (teks/karakter)
+nama = "Ana Laili"
+pesan = 'Halo Dunia'
+print("Contoh String:")
+print("Nama:", nama)
+print("Pesan:", pesan)

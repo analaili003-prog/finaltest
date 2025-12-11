@@ -1,0 +1,54 @@
+def insertion_sort_visual(arr):
+    n = len(arr)
+    proses = []
+    
+    for i in range(1, n):
+        key = arr[i]
+        j = i - 1
+        
+        proses.append(f"🔍 Langkah {i}: Ambil {key} (posisi {i})")
+        
+        # Geser elemen
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+            proses.append(f"  ➡️  Geser {arr[j+1]} ke kanan")
+        
+        arr[j + 1] = key
+        proses.append(f"  ✅ Tempel {key} di posisi {j+1}")
+        proses.append(f"📊 Array sekarang: {arr.copy()}")
+    
+    return arr, proses
+
+def print_banner():
+    print("🎯 INSERTION SORT PREMIUM")
+    print("═" * 40)
+    print()
+
+# Program utama
+print_banner()
+print("💡 Contoh: 64 34 25 12 22 11")
+masukan = input("📝 Masukkan angka (spasi): ")
+
+try:
+    data = list(map(int, masukan.split()))
+    if len(data) < 2:
+        print("❌ Minimal 2 angka!")
+        exit()
+    
+    print(f"Data awal: {data}")
+    print("🚀 Mulai sorting...")
+    
+    hasil, langkah = insertion_sort_visual(data.copy())
+    
+    print("📋 DETAIL PROSES:")
+    print("-" * 50)
+    for i, step in enumerate(langkah, 1):
+        print(f"{i:2d}. {step}")
+    
+    print(" HASIL AKHIR:")
+    print(f"   {hasil}")
+    print("Selesai! Total {len(langkah)} langkah")
+    
+except ValueError:
+    print("❌ Masukkan angka sah saja!")

@@ -1,0 +1,33 @@
+def bubble_sort(arr):
+    n = len(arr)
+    proses = []
+    
+    for i in range(n):
+        swapped = False
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+                proses.append(f"Swap: {arr.copy()} (posisi {j} ↔ {j+1})")
+        
+        if not swapped:
+            proses.append("Tidak ada swap lagi - sudah terurut!")
+            break
+    
+    return arr, proses
+
+# Program utama
+print("=== BUBBLE SORT PYTHON ===")
+print("Masukkan angka (pisahkan spasi):")
+data = list(map(int, input().split()))
+
+print(f"Data awal: {data}")
+print("Proses pengurutan:")
+
+hasil, langkah = bubble_sort(data.copy())
+
+for i, step in enumerate(langkah, 1):
+    print(f"Langkah {i}: {step}")
+
+print(f"Hasil akhir: {hasil}")
+print("Selesai!")

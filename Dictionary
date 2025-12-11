@@ -1,0 +1,88 @@
+def show_banner():
+    print(" DICTIONARY ")
+    print("═" * 45)
+    print()
+
+def buat_dictionary():
+    kamus = {}
+    print(" Buat dictionary baru (ketik 'done' untuk selesai)")
+    
+    while True:
+        key = input(" Key: ").strip()
+        if key.lower() == 'done':
+            break
+        value = input(" Value: ").strip()
+        kamus[key] = value
+        print(f" '{key}' : '{value}' ditambahkan!")
+    
+    return kamus
+
+def tampilkan_menu():
+    print(" PILIH OPERASI:")
+    print("1.  Tampilkan semua")
+    print("2.  Cari key")
+    print("3.  Tambah/Timpa")
+    print("4.  Hapus key")
+    print("5.  Statistik")
+    print("6.  Buat baru")
+    print("0.  Keluar")
+
+# Program utama
+show_banner()
+
+# Dictionary awal contoh
+dictionary = {
+    "nama": "Budi Santoso",
+    "umur": "22",
+    "kota": "Jakarta",
+    "hobi": "coding",
+    "nilai": "85"
+}
+
+while True:
+    tampilkan_menu()
+    pilihan = input("Pilih (0-6): ").strip()
+    
+    if pilihan == "0":
+        print(" Terima kasih!")
+        break
+    
+    elif pilihan == "1":
+        print(" ISI DICTIONARY:")
+        for key, value in dictionary.items():
+            print(f"  {key:10} : {value}")
+    
+    elif pilihan == "2":
+        key = input(" Cari key: ").strip()
+        if key in dictionary:
+            print(f" {key} = '{dictionary[key]}'")
+        else:
+            print(" Key tidak ditemukan!")
+    
+    elif pilihan == "3":
+        key = input(" Key baru: ").strip()
+        value = input(" Value: ").strip()
+        dictionary[key] = value
+        print(f" '{key}' ditambahkan/ditimpa!")
+    
+    elif pilihan == "4":
+        key = input(" Hapus key: ").strip()
+        if key in dictionary:
+            del dictionary[key]
+            print(f" '{key}' dihapus!")
+        else:
+            print(" Key tidak ada!")
+    
+    elif pilihan == "5":
+        print(f"STATISTIK:")
+        print(f"  Total item: {len(dictionary)}")
+        print(f"  Keys: {list(dictionary.keys())}")
+        print(f"  Values: {list(dictionary.values())}")
+    
+    elif pilihan == "6":
+        dictionary = buat_dictionary()
+    
+    else:
+        print(" Pilihan salah!")
+    
+    input("Tekan Enter untuk lanjut...")

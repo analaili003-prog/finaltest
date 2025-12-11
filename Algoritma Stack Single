@@ -1,0 +1,42 @@
+def double_list(arr):
+    proses = []
+    hasil = []
+    for x in arr:
+        double = 2 * x
+        proses.append(f"{x} -> {double}")
+        hasil.append(double)
+    return hasil, proses
+
+# Program utama
+print("=== PROGRAM DOUBLE LIST ===")
+print("Masukkan deretan angka, pisahkan dengan spasi (contoh: 2 5 7 10):")
+masukan = input("Input angka: ")
+
+# Ubah string input menjadi list integer
+data = list(map(int, masukan.split()))
+
+print("cara pengurutan hasil:")
+print("1. Urut naik")
+print("2. Urut turun")
+pilih = input("Pilihan (1/2): ")
+
+# Proses double
+hasil, proses = double_list(data)
+
+# Urutkan sesuai pilihan
+if pilih == "1":
+    hasil.sort()
+    mode = "naik"
+elif pilih == "2":
+    hasil.sort(reverse=True)
+    mode = "turun"
+else:
+    mode = "tanpa pengurutan"
+
+print("=== PROSES DOUBLE ===")
+for langkah in proses:
+    print(langkah)
+
+print(f"Data awal       : {data}")
+print(f"Hasil double ({mode}): {hasil}")
+print("Terima kasih sudah menggunakan program ini!")

@@ -1,0 +1,30 @@
+# Contoh Array Dua Dimensi (2D Array) dalam Python
+
+# Membuat array 2 dimensi (3 baris, 3 kolom)
+array2D = [
+    [1, 2, 3],     # baris 0
+    [4, 5, 6],     # baris 1
+    [7, 8, 9]      # baris 2
+]
+
+# Menampilkan seluruh isi array 2D
+print("Isi Array 2D:")
+for baris in array2D:
+    print(baris)
+
+# Mengakses elemen (baris, kolom)
+print("\nAkses elemen baris 1 kolom 2:", array2D[1][2])  # hasil: 6
+
+# Mengubah nilai pada baris 0 kolom 1
+array2D[0][1] = 20
+print("\nSetelah mengubah elemen [0][1] menjadi 20:")
+for baris in array2D:
+    print(baris)
+
+# Menambah baris baru
+array2D.append([10, 11, 12])
+print("\nSetelah menambah baris baru:")
+for baris in array2D:
+    print(baris)
+
+# Menampilkan array menggunakan nested l
